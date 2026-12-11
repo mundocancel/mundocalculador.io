@@ -1,49 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Metropolis:wght@400;600;700&display=swap');
+/* src/index.css - VERSIÓN PAPEL Y GRAFITO */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --color-surface: var(--bg-primary);
   --color-primary: var(--text-primary);
   --color-paper: var(--bg-secondary);
-  
-  --font-mono: "Space Mono", monospace;
-  --font-sans: "Metropolis", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Lora", serif;
 }
 
 @layer base {
   :root {
-    --bg-primary: #fcf9f2;
-    --bg-secondary: #fcf9f2;
-    --text-primary: #161717;
-    --border-color: rgba(22, 23, 23, 0.1);
-    --grid-color: rgba(22, 23, 23, 0.05);
-    --grid-heavy: rgba(22, 23, 23, 0.02);
-    --card-bg: #ffffff;
+    --bg-primary: #F2EBE1;
+    --bg-secondary: #F2EBE1;
+    --text-primary: #2C2A29;
+    --text-secondary: #6C757D;
+    --border-color: rgba(44, 42, 41, 0.15);
+    --card-bg: rgba(255, 255, 255, 0.4);
+    --laser-red: #FF1A1A;
   }
 
   .dark {
-    --bg-primary: #0a0a0a;
-    --bg-secondary: #111111;
-    --text-primary: #fcf9f2;
-    --border-color: rgba(252, 249, 242, 0.2);
-    --grid-color: rgba(252, 249, 242, 0.05);
-    --grid-heavy: rgba(252, 249, 242, 0.03);
-    --card-bg: #1a1a1a;
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #F2EBE1;
+    --text-secondary: #A0A0A0;
+    --border-color: rgba(242, 235, 225, 0.15);
+    --card-bg: rgba(0, 0, 0, 0.3);
   }
 
   body {
     font-family: var(--font-sans);
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    background-image: 
-      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-    background-size: 20px 20px;
     position: relative;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
+/* Textura de papel con SVG noise */
 body::before {
   content: '';
   position: fixed;
@@ -51,26 +48,34 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  background: 
-    linear-gradient(to right, var(--grid-heavy) 2px, transparent 2px),
-    linear-gradient(to bottom, var(--grid-heavy) 2px, transparent 2px);
-  background-size: 100px 100px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: -1;
+  mix-blend-mode: multiply;
+}
+
+/* Viñeteado para aspecto envejecido */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 60%, rgba(44, 42, 41, 0.15) 100%);
   pointer-events: none;
   z-index: -1;
 }
 
-.blueprint-grid {
-  background-image: 
-    linear-gradient(var(--border-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-  background-size: 10px 10px;
-}
+/* --- COMPONENTES ESTILIZADOS --- */
 
 .sketch-border {
-  border: 1px solid var(--text-primary);
+  border: 1px solid var(--border-color);
   position: relative;
   transition: all 0.2s ease;
   background-color: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
 }
 
 .sketch-border::after {
@@ -80,26 +85,35 @@ body::before {
   left: 3px;
   right: -3px;
   bottom: -3px;
-  border: 1px solid var(--text-primary);
+  border: 1px solid var(--border-color);
   pointer-events: none;
   z-index: -1;
   opacity: 0.2;
+  border-radius: 8px;
 }
 
 .sketch-btn {
-  background: var(--card-bg);
-  color: var(--text-primary);
-  border: 1px solid var(--text-primary);
-  padding: 12px 24px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border: 2px solid var(--text-primary);
+  padding: 14px 24px;
   font-weight: 700;
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   position: relative;
   transition: transform 0.1s, background-color 0.2s, color 0.2s;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .sketch-btn:active {
   transform: translate(2px, 2px);
+}
+
+.sketch-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 .sketch-btn::before {
@@ -112,23 +126,28 @@ body::before {
   border: 1px solid var(--text-primary);
   opacity: 0.2;
   z-index: -1;
+  border-radius: 8px;
 }
 
 .sketch-input {
-  border: 1px solid var(--text-primary);
-  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.6);
   color: var(--text-primary);
-  padding: 12px;
+  padding: 14px;
   font-family: var(--font-mono);
+  font-size: 1.3rem;
   outline: none;
   transition: all 0.2s ease;
+  border-radius: 8px;
+  text-align: center;
 }
 
 .sketch-input:focus {
-  background: var(--card-bg);
-  box-shadow: 4px 4px 0px var(--grid-color);
+  border-color: var(--laser-red);
+  background: rgba(255, 255, 255, 0.9);
 }
 
+/* Animaciones */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -136,6 +155,25 @@ body::before {
 
 .animate-view {
   animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-primary);
 }
 
 /* PWA Splash/Status fix */
@@ -149,9 +187,8 @@ body::before {
 @media print {
   body {
     background: white !important;
-    background-image: none !important;
   }
-  body::before {
+  body::before, body::after {
     display: none !important;
   }
   .print\:hidden {
@@ -171,8 +208,5 @@ body::before {
     padding: 0 !important;
     max-width: 100% !important;
     margin: 0 !important;
-  }
-  .w-full.max-w-lg {
-    max-width: 100% !important;
   }
 }
